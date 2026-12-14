@@ -1,0 +1,213 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 90px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f1e9;
+    color: #202321;
+    position: relative;
+}
+
+/* Heading */
+body::before {
+    content: "GET IT DONE.";
+    width: 100%;
+    max-width: 540px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(38px, 7vw, 58px);
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin-bottom: 12px;
+    color: #202321;
+}
+
+/* Subtitle */
+body::after {
+    content: "A little progress every day.";
+    width: 100%;
+    max-width: 540px;
+    order: 1;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #85877f;
+}
+
+/* Input */
+#taskInput {
+    width: 100%;
+    max-width: 540px;
+    margin-top: 32px;
+    padding: 19px 20px;
+    background: #fffdf8;
+    border: 2px solid #202321;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    color: #202321;
+    transition: border-color 0.2s;
+}
+
+#taskInput::placeholder {
+    color: #a4a49c;
+}
+
+#taskInput:focus {
+    border-color: #315be8;
+}
+
+/* Add Button */
+#addBtn {
+    width: 100%;
+    max-width: 540px;
+    margin-top: 10px;
+    padding: 17px;
+    background: #315be8;
+    color: white;
+    border: 2px solid #315be8;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#addBtn:hover {
+    background: #202321;
+    border-color: #202321;
+}
+
+#addBtn:active {
+    transform: scale(0.99);
+}
+
+/* Task List */
+#taskList {
+    width: 100%;
+    max-width: 540px;
+    list-style: none;
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Task Card */
+#taskList li {
+    width: 100%;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 15px;
+    background: #fffdf8;
+    border: 1px solid #dedbd2;
+    border-left: 4px solid #315be8;
+    border-radius: 4px;
+    transition: 0.2s ease;
+    animation: appear 0.25s ease;
+}
+
+#taskList li:hover {
+    border-color: #315be8;
+    transform: translateX(3px);
+}
+
+/* Task Text */
+#taskList li span {
+    flex: 1;
+    min-width: 100px;
+    color: #30332f;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* All Buttons */
+#taskList li button {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Complete */
+#taskList li button:nth-of-type(1) {
+    background: #e1f0df;
+    color: #317344;
+}
+
+#taskList li button:nth-of-type(1):hover {
+    background: #317344;
+    color: white;
+}
+
+/* Edit */
+#taskList li button:nth-of-type(2) {
+    background: #fce8d5;
+    color: #a45b22;
+}
+
+#taskList li button:nth-of-type(2):hover {
+    background: #a45b22;
+    color: white;
+}
+
+/* Delete */
+#taskList li button:nth-of-type(3) {
+    background: #f8e1dd;
+    color: #b33e32;
+}
+
+#taskList li button:nth-of-type(3):hover {
+    background: #b33e32;
+    color: white;
+}
+
+/* Animation */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 65px 18px;
+    }
+
+    #taskList li {
+        padding: 12px 10px;
+    }
+
+    #taskList li button {
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+}
